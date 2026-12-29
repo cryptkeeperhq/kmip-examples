@@ -41,14 +41,14 @@ const (
 	TagRequestMessage         uint32 = 0x420078
 	TagRequestPayload         uint32 = 0x420079
 	TagResponsePayload        uint32 = 0x42007C
-	TagResultMessage          uint32 = 0x42007E
-	TagResultStatus           uint32 = 0x420080
+	TagResultMessage          uint32 = 0x42007D
+	TagResultStatus           uint32 = 0x42007F
 	TagTemplateAttribute      uint32 = 0x420091
 	TagUniqueIdentifier       uint32 = 0x420094
+	TagValidityIndicator      uint32 = 0x42009B
 	TagVendorIdentification   uint32 = 0x42009D
 	TagData                   uint32 = 0x4200C2
 	TagSignatureData          uint32 = 0x4200C3
-	TagValidityIndicator      uint32 = 0x4200DC
 
 	// Operations
 	OpCreate           uint32 = 0x01
@@ -65,9 +65,9 @@ const (
 	OpSign             uint32 = 0x21
 	OpSignatureVerify  uint32 = 0x22
 
-	// Algorithms (OASIS + CryptKeeper PQC extensions)
+	// Algorithms (OASIS + CryptKeeper PQC vendor extension §9.1.3.2.13)
 	AlgAES     uint32 = 0x03
-	AlgMLDSA65 uint32 = 0x33 // NIST FIPS 204 Post-Quantum Signature
+	AlgMLDSA65 uint32 = 0x80000104 // NIST FIPS 204 Post-Quantum Signature
 )
 
 type Item struct {

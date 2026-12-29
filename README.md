@@ -32,11 +32,24 @@ Optional environment variables:
 
 ---
 
-## Run the Python Sample
-Uses only Python 3 standard library (`ssl`, `socket`, `struct`) — no `pip install` needed:
+## Run the Python Samples
+
+### Option A: Zero-Dependency PQC + Classical Example (`example.py`)
+Uses only Python 3 standard library (`ssl`, `socket`, `struct`) — no `pip install` needed, includes **Post-Quantum `ML-DSA-65`** over KMIP vendor extensions:
 ```bash
 cd python
 python3 example.py
 ```
 
-After running either sample, open **http://localhost:3000/#/kmip** in CryptKeeper to see the live KMIP operations stream and managed keys!
+### Option B: Independent PyKMIP OASIS Conformance Suite (`pykmip_conformance.py`)
+Uses the official independent **PyKMIP** (`ProxyKmipClient`) library to validate OASIS KMIP 1.2–2.0 Baseline Server Profile interoperability (`Query`, `Create`, `Get`, `GetAttributeList`, `GetAttributes`, `Activate`, `Encrypt`/`Decrypt`, `Locate`, `CreateKeyPair`, `Rekey`, `Revoke` with `KEY_COMPROMISE` → `COMPROMISED`, `Destroy`):
+```bash
+cd python
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+KMIP_HOST=127.0.0.1 KMIP_PORT=5696 \
+  KMIP_CERT=../cert.pem KMIP_KEY=../key.pem KMIP_CA=../ca.pem \
+  python3 pykmip_conformance.py
+```
+
+After running any sample, open **http://cryptkeeper.local/#/kmip** (or **http://localhost:3000/#/kmip**) in CryptKeeper to see the live KMIP operations stream and managed keys!
